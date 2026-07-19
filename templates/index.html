@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AstroLinx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="sky-bg"></div>
+  <div class="sky-overlay"></div>
+
+  <main class="stage">
+
+    <header class="brand" id="brand">
+      <h1 class="brand-name" id="brandName" data-text="AstroLinx">AstroLinx</h1>
+      <p class="brand-tag">your guide through the conversation</p>
+    </header>
+
+    <section class="intro-panel" id="introPanel">
+      <p class="intro-lines">
+        AI learns the patterns behind human language, then predicts what a helpful answer
+        probably looks like — sentence by sentence. Think of it as a fast, well-read collaborator,
+        not the final word.
+      </p>
+      <button class="ask-ai-btn" id="askAiBtn">
+        <span>Ask AI</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+
+    <section class="chat-panel" id="chatPanel">
+
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <button class="back-btn" id="backBtn" title="Back" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="status-dot"></span>
+          <span class="chat-header-title">AstroLinx</span>
+        </div>
+        <button class="clear-btn" id="clearBtn" title="Clear conversation">Clear</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-bot">
+          <div class="bubble">
+            Hi, I'm AstroLinx. Ask me anything — I'm listening.
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-row" id="typingRow" hidden>
+        <div class="bubble typing-bubble">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+
+      <form class="chat-input-row" id="chatForm" autocomplete="off">
+        <input
+          type="text"
+          id="chatInput"
+          class="chat-input"
+          placeholder="Send a message..."
+          maxlength="2000"
+          required
+        />
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12L20 4L13 20L11 13L4 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="currentColor" fill-opacity="0.15"/>
+          </svg>
+        </button>
+      </form>
+
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
